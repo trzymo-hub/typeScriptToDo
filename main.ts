@@ -1,24 +1,14 @@
-const textTytul = document.getElementById("texttytul") as HTMLInputElement;
-const myDatePicker = document.getElementById("myDatePicker") as HTMLInputElement;
-const myButton = document.getElementById("myButton") as HTMLButtonElement;
-const myListView = document.getElementById("myListview") as HTMLUListElement;
+const addButton: HTMLButtonElement|null = document.querySelector('#todoAddButton');
+const inputTextField: HTMLInputElement|null = document.querySelector('#todoNazwa');
+const dateInputField: HTMLInputElement|null = document.querySelector('#todoData');
+const todosContainer: HTMLDivElement = document.querySelector('#todoContainer')!;
 
-function myButton_Click(): void {
-  const tytul = textTytul.value.trim();
-  const termin = myDatePicker.value;
-
-  if (!tytul) {
-    alert("Podaj tytuł!");
-    return;
-  }
-
-  const item = document.createElement("li");
-  item.textContent = termin ? `${tytul} - ${termin}` : tytul;
-  myListView.appendChild(item);
-
-  textTytul.value = "";
-  myDatePicker.value = "";
-  textTytul.focus();
+if(addButton && inputTextField && dateInputField && todosContainer) {
+    addButton?.addEventListener('click', (e: PointerEvent) => {
+        if(inputTextField.value.trim() == '') {
+            return;
+        }
+        todosContainer!.innerHTML += "<p>"+inputTextField.value+" "+dateInputField.value+"</p>";
+        inputTextField.value = '';
+    });
 }
-
-myButton.addEventListener("click", myButton_Click);
